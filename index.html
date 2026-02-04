@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Noko</title>
+  <style>
+    /* ==================================================
+       GOOGLE FONTS
+       We load fonts once at the top so they can be reused
+       throughout the site.
+    ================================================== */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700&display=swap');
+
+
+    /* ==================================================
+       CSS RESET
+       Removes default browser spacing and makes sizing
+       more predictable for beginners.
+    ================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+
+    /* ==================================================
+       BASE / GLOBAL STYLES
+       These apply to the entire page.
+    ================================================== */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.7; /* Extra line-height improves readability */
+      color: #1f2933; /* Soft charcoal instead of pure black */
+      background-color: #f5faf8; /* Very light green background */
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit; /* Links inherit text color */
+    }
+
+
+    /* ==================================================
+       HEADER & NAVIGATION (MOBILE-FIRST)
+       Default styles are for mobile screens.
+    ================================================== */
+    header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #dbe7e3;
+      padding: 1.25rem 1rem; /* Comfortable tap spacing */
+    }
+
+    .nav-container {
+      display: flex;
+      flex-direction: column; /* Stack logo and nav on mobile */
+      gap: 1.25rem; /* Space between logo and nav */
+      max-width: 1100px;
+      margin: 0 auto; /* Center header content */
+    }
+
+    .logo {
+      font-family: 'Merriweather', serif;
+      font-size: 1.5rem; /* Slightly larger for brand presence */
+      font-weight: 700;
+      color: #2f855a; /* Earthy green */
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column; /* Stack links vertically on mobile */
+      gap: 0.75rem;
+    }
+
+    nav a {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #2c7a7b; /* Calm blue-green */
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+
+    /* ==================================================
+       HERO SECTION (MOBILE-FIRST)
+       This is the main attention-grabbing section.
+    ================================================== */
+    .hero {
+      background-color: #e6f4f1; /* Soft green-blue */
+      padding: 4rem 1.5rem; /* Vertical + horizontal spacing */
+      text-align: center; /* Center text for clarity */
+    }
+
+    .hero-content {
+      max-width: 720px; /* Keeps text easy to read */
+      margin: 0 auto; /* Centers content block */
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem; /* Space between heading and paragraph */
+    }
+
+    .hero h1 {
+      font-family: 'Merriweather', serif;
+      font-size: 2rem; /* Mobile-friendly headline */
+      color: #2f855a;
+    }
+
+    .hero p {
+      font-size: 1.05rem; /* Slightly larger for comfort */
+      color: #2c7a7b;
+    }
+
+
+    /* ==================================================
+       DESKTOP STYLES
+       These styles apply only on larger screens.
+    ================================================== */
+    @media (min-width: 768px) {
+      .nav-container {
+        flex-direction: row; /* Logo and nav side-by-side */
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      nav ul {
+        flex-direction: row; /* Horizontal nav links */
+        gap: 1.5rem;
+      }
+
+      .hero {
+        padding: 6rem 2rem; /* More breathing room on desktop */
+      }
+
+      .hero h1 {
+        font-size: 2.75rem; /* Stronger headline */
+      }
+
+      .hero p {
+        font-size: 1.15rem;
+      }
+    }
+  
+
+    /* ==================================================
+       FORM SECTION (MOBILE-FIRST)
+       Simple signup form with clear spacing.
+    ================================================== */
+    .signup {
+      padding: 3rem 1.5rem;
+      background-color: #ffffff;
+    }
+
+    .signup-content {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .signup h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 1.5rem;
+      text-align: center;
+      color: #2f855a;
+    }
+
+    .signup label {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .signup input {
+      padding: 0.75rem;
+      font-size: 1rem;
+      border: 1px solid #dbe7e3;
+      border-radius: 6px;
+    }
+
+    .signup button {
+      margin-top: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      background-color: #2f855a;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      align-self: center; /* Centers the button horizontally */
+    }
+
+    .signup button:hover {
+      background-color: #276749;
+    }
+
+    .confirmation {
+      display: none; /* Hidden until form is submitted */
+      text-align: center;
+      margin-top: 1rem;
+      font-weight: 600;
+      color: #2c7a7b;
+    }
+
+    /* ==================================================
+       CONFETTI ANIMATION
+       Small, fun visual feedback after submit.
+    ================================================== */
+    .confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .confetti span {
+      position: absolute;
+      font-size: 1.25rem;
+      animation: fall 2s ease-out forwards;
+    }
+
+    @keyframes fall {
+      from {
+        transform: translateY(-20px);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="logo">Noko</div>
+
+      <nav>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Building a more sustainable future</h1>
+      <p>
+        Noko helps teams track, understand, and reduce their environmental impact
+        with simple tools designed for real-world sustainability.
+      </p>
+    </div>
+  </section>
+
+  <section class="signup">
+    <div class="signup-content">
+      <h2>Stay in the loop</h2>
+
+      <form id="signupForm">
+        <label for="name">Name</label>
+        <input type="text" id="name" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" required />
+
+        <button type="submit">Sign up</button>
+      </form>
+
+      <div class="confirmation" id="confirmation">
+        🎉 Thanks! Your form has been sent.
+      </div>
+    </div>
+  </section>
+
+  <div class="confetti" id="confetti"></div>
+
+  <script>
+    /* ==================================================
+       FORM SUBMISSION HANDLER
+       Shows confirmation message and confetti.
+    ================================================== */
+    const form = document.getElementById('signupForm');
+    const confirmation = document.getElementById('confirmation');
+    const confettiContainer = document.getElementById('confetti');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault(); // Stop page refresh
+
+      confirmation.style.display = 'block';
+
+      // Create simple confetti pieces
+      for (let i = 0; i < 20; i++) {
+        const piece = document.createElement('span');
+        piece.textContent = '🌿';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.animationDelay = Math.random() * 0.5 + 's';
+        confettiContainer.appendChild(piece);
+
+        // Remove confetti after animation
+        setTimeout(() => {
+          piece.remove();
+        }, 2000);
+      }
+
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
